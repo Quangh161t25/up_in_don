@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kiều đức</title>
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="kiều đức">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsrsasign/10.5.25/jsrsasign-all-min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div id="brandText" class="logo">KIỀU<br>ĐỨC</div>
+                    <div>
+                        <h1 id="pageTitle">kiều đức</h1>
+                        <p id="sheetName" class="sheet-name">DASHBOARD</p>
+                    </div>
+                </div>
+            </div>
+            <div id="userPanel" class="user-panel"></div>
+            <div id="tabs" class="tabs"></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="header-container">
+                <div id="headerActions">
+                    <div class="search-container">
+                        <i data-lucide="search" class="search-icon" style="width: 18px;"></i>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm nhanh..."
+                            oninput="filterTable()">
+                    </div>
+                    <button id="reloadBtn" type="button" onclick="fetchData()" title="Load lại" class="icon-btn">
+                        <i data-lucide="refresh-cw" style="width:18px;"></i>
+                    </button>
+                    <button id="addBtn" type="button" onclick="openRecordForm()">
+                        <i data-lucide="plus" style="width:18px;"></i> Thêm mới
+                    </button>
+                    <button id="bulkDeleteBtn" type="button" class="danger-btn" onclick="deleteSelectedRows()" style="display:none">
+                        <i data-lucide="trash-2" style="width:18px;"></i> Xóa đã chọn
+                    </button>
+                    <input type="file" id="fileInput" hidden multiple accept=".xlsx, .xls, .csv" onchange="handleFileUpload(event)">
+                </div>
+                <div id="filterPanel" class="filter-panel"></div>
+            </div>
+
+            <div class="table-wrapper" id="tableWrapper">
+                <table id="dataTable">
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+
+            <div id="pagination" class="pagination"></div>
+        </main>
+    </div>
+
+    <div class="modal-mask" id="productModal">
+        <form class="modal" onsubmit="saveRecordFromForm(event)">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Thêm mới</h2>
+                <button type="button" class="icon-btn" onclick="closeProductForm()" title="Đóng">
+                    <i data-lucide="x" style="width:18px;"></i>
+                </button>
+            </div>
+            <input type="hidden" id="editingSheetRow">
+            <div id="formFields" class="form-fields"></div>
+            <div class="modal-actions">
+                <button id="deleteBtn" type="button" class="danger-btn" onclick="deleteCurrentRecord()">
+                    <i data-lucide="trash-2" style="width:16px;"></i> Xóa
+                </button>
+                <div class="modal-actions-right">
+                    <button type="button" class="secondary-btn" onclick="closeProductForm()">Hủy</button>
+                    <button type="submit" class="primary-btn">Lưu</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(() => {});
+            });
+        }
+    </script>
+</body>
+
+</html>
